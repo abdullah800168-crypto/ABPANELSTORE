@@ -1,0 +1,299 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Private customer or admin profile with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "walletBalance": { "type": "number" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "emailVerified": { "type": "boolean" },
+        "notifyOrders": { "type": "boolean" },
+        "notifyOffers": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "walletBalance", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Product Category",
+      "description": "Public digital product category.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageURL": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["categoryId", "name", "slug", "description", "imageURL", "isActive", "createdAt"]
+    },
+    "Product": {
+      "title": "Digital Product",
+      "description": "Public lawful digital product or gaming accessory.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 3000 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "imageURL": { "type": "string", "maxLength": 500 },
+        "galleryImages": { "type": "array" },
+        "price": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "stockStatus": { "type": "string", "enum": ["in_stock", "low_stock", "out_of_stock"] },
+        "isFeatured": { "type": "boolean" },
+        "isPopular": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "tags": { "type": "array" },
+        "deliveryNote": { "type": "string", "maxLength": 400 },
+        "fileFormat": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "title", "description", "categoryId", "imageURL", "price", "stockStatus", "isFeatured", "isActive", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Customer Order",
+      "description": "Customer order record with strict owner/admin isolation and non-auto-paid status.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Easypaisa", "JazzCash", "Bank Transfer"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Under Review", "Verified", "Rejected", "Refunded"] },
+        "orderStatus": { "type": "string", "enum": ["Pending", "Awaiting Payment", "Payment Under Review", "Processing", "Completed", "Cancelled", "Refunded"] },
+        "statusHistory": { "type": "array" },
+        "internalNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "customerName", "customerEmail", "items", "subtotal", "discount", "total", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Manual Payment Submission",
+      "description": "Submitted Easypaisa/JazzCash/Bank Transfer reference awaiting admin verification.",
+      "type": "object",
+      "properties": {
+        "paymentId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "method": { "type": "string", "enum": ["Easypaisa", "JazzCash", "Bank Transfer"] },
+        "transactionReference": { "type": "string", "minLength": 4, "maxLength": 100 },
+        "proofURL": { "type": "string", "maxLength": 500 },
+        "amount": { "type": "number" },
+        "verificationStatus": { "type": "string", "enum": ["Under Review", "Approved", "Rejected"] },
+        "adminNote": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "verifiedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["paymentId", "orderId", "userId", "method", "transactionReference", "amount", "verificationStatus", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Wallet / Payment Transaction",
+      "description": "Admin-verified ledger record.",
+      "type": "object",
+      "properties": {
+        "transactionId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["payment_verified", "wallet_credit", "wallet_debit", "refund"] },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["transactionId", "userId", "type", "amount", "description", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Discount Coupon",
+      "description": "Admin-managed checkout coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed"] },
+        "discountValue": { "type": "number" },
+        "minSpend": { "type": "number" },
+        "expiryDate": { "type": "string", "maxLength": 40 },
+        "usageLimit": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "discountValue", "usageLimit", "usedCount", "isActive", "createdAt"]
+    },
+    "Review": {
+      "title": "Customer Review",
+      "description": "Genuine customer review submitted by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productTitle": { "type": "string", "maxLength": 120 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "isApproved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewId", "productId", "userId", "userName", "rating", "comment", "isApproved", "createdAt"]
+    },
+    "Notification": {
+      "title": "In-App Notification",
+      "description": "Targeted user or admin notification.",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "type": { "type": "string", "enum": ["order", "payment", "support", "account", "system"] },
+        "link": { "type": "string", "maxLength": 200 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notificationId", "userId", "title", "message", "type", "isRead", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "Support Ticket",
+      "description": "Customer support request and status tracking.",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 100 },
+        "userEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["Order Issue", "Payment Verification", "Product Question", "Account Help", "Refund Request", "General"] },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Open", "In Progress", "Waiting for Customer", "Resolved", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketId", "userId", "category", "subject", "description", "status", "createdAt", "updatedAt"]
+    },
+    "TicketMessage": {
+      "title": "Support Ticket Message",
+      "description": "Threaded reply on a support ticket.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "senderRole": { "type": "string", "enum": ["customer", "admin"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "senderId", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "Banner": {
+      "title": "Homepage Banner",
+      "description": "Admin-managed promotional banner.",
+      "type": "object",
+      "properties": {
+        "bannerId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "headline": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "ctaText": { "type": "string", "maxLength": 40 },
+        "ctaLink": { "type": "string", "maxLength": 200 },
+        "imageURL": { "type": "string", "maxLength": 500 },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bannerId", "headline", "imageURL", "isActive", "createdAt"]
+    },
+    "Settings": {
+      "title": "Website Settings",
+      "description": "Public site configuration and manual payment instructions.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "announcementText": { "type": "string", "maxLength": 240 },
+        "announcementEnabled": { "type": "boolean" },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "supportHours": { "type": "string", "maxLength": 100 },
+        "logoURL": { "type": "string", "maxLength": 500 },
+        "socialLinks": { "type": "object" },
+        "paymentMethods": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteName", "announcementText", "contactEmail", "updatedAt"]
+    },
+    "AdminLog": {
+      "title": "Admin Audit Log",
+      "description": "Immutable admin action audit history.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 100 },
+        "target": { "type": "string", "maxLength": 200 },
+        "details": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "actorUid", "action", "target", "createdAt"]
+    },
+    "WishlistItem": {
+      "title": "Wishlist Item",
+      "description": "Product saved to a customer wishlist.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "Admin Role Grant",
+      "description": "Trusted server-managed admin allowlist document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "Private customer and admin profiles." },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Public product categories." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Public product catalog." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer orders isolated by owner or admin." },
+    "/payments/{paymentId}": { "schema": { "$ref": "#/entities/Payment" }, "description": "Manual payment submissions and verification records." },
+    "/transactions/{transactionId}": { "schema": { "$ref": "#/entities/Transaction" }, "description": "Verified ledger transactions." },
+    "/coupons/{couponId}": { "schema": { "$ref": "#/entities/Coupon" }, "description": "Admin-managed checkout discount codes." },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Genuine customer product reviews." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "Per-user in-app notifications." },
+    "/supportTickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Customer support tickets." },
+    "/supportTickets/{ticketId}/messages/{messageId}": { "schema": { "$ref": "#/entities/TicketMessage" }, "description": "Support ticket threaded replies." },
+    "/banners/{bannerId}": { "schema": { "$ref": "#/entities/Banner" }, "description": "Homepage promotional banners." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/Settings" }, "description": "Store configuration (public doc readable by everyone)." },
+    "/adminLogs/{logId}": { "schema": { "$ref": "#/entities/AdminLog" }, "description": "Admin audit logs." },
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/AdminRole" }, "description": "Trusted server-managed admin allowlist." },
+    "/wishlists/{userId}/items/{productId}": { "schema": { "$ref": "#/entities/WishlistItem" }, "description": "Customer saved wishlist items." }
+  }
+}

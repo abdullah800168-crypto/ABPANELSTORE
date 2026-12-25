@@ -1,0 +1,6 @@
+{
+  "name": "AB PANEL STORE",
+  "description": "Your trusted destination for lawful digital graphics, ultra-HD wallpapers, design templates, gaming accessories, and curated digital downloads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
